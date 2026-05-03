@@ -1,0 +1,376 @@
+{
+    "recipes": [
+        {
+            "name": "abc",
+            "steps": [
+                {
+                    "type": "Wash Time",
+                    "value": 100.0,
+                    "source": "indirect",
+                    "fwd_time": 30,
+                    "rev_time": 30,
+                    "stop_time": 5,
+                    "parallel_temp": 0.0,
+                    "parallel_rpm": 24
+                },
+                {
+                    "type": "Steam",
+                    "value": 90.0,
+                    "source": "direct",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 0.0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "RPM",
+                    "value": 23.0,
+                    "source": "indirect",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 0.0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "Rotation",
+                    "value": 0,
+                    "source": "indirect",
+                    "fwd_time": 10,
+                    "rev_time": 10,
+                    "stop_time": 5,
+                    "parallel_temp": 0.0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "Wash Time",
+                    "value": 10.0,
+                    "source": "indirect",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 0.0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "Drain",
+                    "value": 2.0,
+                    "source": "indirect",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 0.0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "Drain",
+                    "value": 10,
+                    "source": "indirect",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "Rotation",
+                    "value": 0,
+                    "source": "indirect",
+                    "fwd_time": 10,
+                    "rev_time": 10,
+                    "stop_time": 5,
+                    "parallel_temp": 0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "RPM",
+                    "value": 10,
+                    "source": "indirect",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "RPM",
+                    "value": 10,
+                    "source": "indirect",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "Steam",
+                    "value": 90.0,
+                    "source": "indirect",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 0.0,
+                    "parallel_rpm": 0
+                }
+            ]
+        },
+        {
+            "name": "Sohel",
+            "steps": [
+                {
+                    "type": "Water",
+                    "value": 400.0,
+                    "source": "cold",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 0.0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "Steam",
+                    "value": 50.0,
+                    "source": "direct",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 0.0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "RPM",
+                    "value": 24.0,
+                    "source": "indirect",
+                    "fwd_time": 35,
+                    "rev_time": 35,
+                    "stop_time": 5,
+                    "parallel_temp": 0.0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "Wash Time",
+                    "value": 15.0,
+                    "source": "indirect",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 45.0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "Operator Call",
+                    "value": 1,
+                    "source": "indirect",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 0,
+                    "parallel_rpm": 0
+                },
+                {
+                    "type": "Drain",
+                    "value": 10.0,
+                    "source": "indirect",
+                    "fwd_time": 0,
+                    "rev_time": 0,
+                    "stop_time": 0,
+                    "parallel_temp": 0.0,
+                    "parallel_rpm": 0
+                }
+            ]
+        },
+        {
+            "name": "Recipe 3",
+            "steps": []
+        },
+        {
+            "name": "Recipe 4",
+            "steps": []
+        },
+        {
+            "name": "Recipe 5",
+            "steps": []
+        },
+        {
+            "name": "Recipe 6",
+            "steps": []
+        },
+        {
+            "name": "Recipe 7",
+            "steps": []
+        },
+        {
+            "name": "Recipe 8",
+            "steps": []
+        },
+        {
+            "name": "Recipe 9",
+            "steps": []
+        },
+        {
+            "name": "Recipe 10",
+            "steps": []
+        },
+        {
+            "name": "Recipe 11",
+            "steps": []
+        },
+        {
+            "name": "Recipe 12",
+            "steps": []
+        },
+        {
+            "name": "Recipe 13",
+            "steps": []
+        },
+        {
+            "name": "Recipe 14",
+            "steps": []
+        },
+        {
+            "name": "Recipe 15",
+            "steps": []
+        },
+        {
+            "name": "Recipe 16",
+            "steps": []
+        },
+        {
+            "name": "Recipe 17",
+            "steps": []
+        },
+        {
+            "name": "Recipe 18",
+            "steps": []
+        },
+        {
+            "name": "Recipe 19",
+            "steps": []
+        },
+        {
+            "name": "Recipe 20",
+            "steps": []
+        },
+        {
+            "name": "Recipe 21",
+            "steps": []
+        },
+        {
+            "name": "Recipe 22",
+            "steps": []
+        },
+        {
+            "name": "Recipe 23",
+            "steps": []
+        },
+        {
+            "name": "Recipe 24",
+            "steps": []
+        },
+        {
+            "name": "Recipe 25",
+            "steps": []
+        },
+        {
+            "name": "Recipe 26",
+            "steps": []
+        },
+        {
+            "name": "Recipe 27",
+            "steps": []
+        },
+        {
+            "name": "Recipe 28",
+            "steps": []
+        },
+        {
+            "name": "Recipe 29",
+            "steps": []
+        },
+        {
+            "name": "Recipe 30",
+            "steps": []
+        },
+        {
+            "name": "Recipe 31",
+            "steps": []
+        },
+        {
+            "name": "Recipe 32",
+            "steps": []
+        },
+        {
+            "name": "Recipe 33",
+            "steps": []
+        },
+        {
+            "name": "Recipe 34",
+            "steps": []
+        },
+        {
+            "name": "Recipe 35",
+            "steps": []
+        },
+        {
+            "name": "Recipe 36",
+            "steps": []
+        },
+        {
+            "name": "Recipe 37",
+            "steps": []
+        },
+        {
+            "name": "Recipe 38",
+            "steps": []
+        },
+        {
+            "name": "Recipe 39",
+            "steps": []
+        },
+        {
+            "name": "Recipe 40",
+            "steps": []
+        },
+        {
+            "name": "Recipe 41",
+            "steps": []
+        },
+        {
+            "name": "Recipe 42",
+            "steps": []
+        },
+        {
+            "name": "Recipe 43",
+            "steps": []
+        },
+        {
+            "name": "Recipe 44",
+            "steps": []
+        },
+        {
+            "name": "Recipe 45",
+            "steps": []
+        },
+        {
+            "name": "Recipe 46",
+            "steps": []
+        },
+        {
+            "name": "Recipe 47",
+            "steps": []
+        },
+        {
+            "name": "Recipe 48",
+            "steps": []
+        },
+        {
+            "name": "Recipe 49",
+            "steps": []
+        },
+        {
+            "name": "Recipe 50",
+            "steps": []
+        }
+    ]
+}

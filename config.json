@@ -1,0 +1,45 @@
+{
+    "water_multiplier": 5.8,
+    "temp_offset": -1.2,
+    "vfd_scale": 10.23,
+    "fwd_time": 35,
+    "rev_time": 35,
+    "stop_time": 7,
+    "extraction_sequence": [
+        {
+            "reg": "D7",
+            "speed": 30,
+            "time": 10
+        },
+        {
+            "reg": "D8",
+            "speed": 40,
+            "time": 10
+        },
+        {
+            "reg": "D9",
+            "speed": 50,
+            "time": 10
+        },
+        {
+            "reg": "D10",
+            "speed": 60,
+            "time": 10
+        },
+        {
+            "reg": "I1",
+            "speed": 70,
+            "time": 10
+        },
+        {
+            "reg": "I2",
+            "speed": 80,
+            "time": 10
+        },
+        {
+            "reg": "I3",
+            "speed": 100,
+            "time": 100
+        }
+    ]
+}

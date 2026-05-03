@@ -1,0 +1,106 @@
+[MITSUBISHI FX2N-32MR LADDER LOGIC - WASHING MACHINE CONTROL]
+============================================================
+
+[I/O MAPPING]
+Inputs:
+X000 - Water Flow Meter Pulse (C235)
+X001 - Door Closed (Normally Open)
+X002 - Home Position Sensor
+X003 - VFD Fault Signal (Normally Closed)
+X004 - Emergency Stop (Normally Closed)
+
+Outputs:
+Y000 - Cold Water Valve
+Y001 - Hot/Direct Water Valve
+Y002 - Steam Valve
+Y003 - Drain Valve
+Y004 - VFD Forward (FWD)
+Y005 - VFD Reverse (REV)
+Y006 - Chemical Dosing Pump
+Y007 - Jet Spray
+Y010 - Operator Call Buzzer
+Y011 - Door Light
+
+Registers:
+D0   - Target RPM
+D2   - Target Temp (C)
+D4   - Target Water Vol (L)
+D10  - Command Mode (0:Idle, 1:Manual, 2:Auto, 3:Pause)
+D20  - Extraction Sub-Stage (0-6)
+D30  - Rotation Fwd Time (s)
+D32  - Rotation Rev Time (s)
+D34  - Rotation Stop Time (s)
+D40  - PID P Gain
+D46  - Temp Cut-off Offset
+D100 - Current Temp (Read from Analog Module)
+D104 - Total Water Counter (Calculated from C235)
+
+------------------------------------------------------------
+LADDER DIAGRAM (VISUAL TEXT FORMAT)
+------------------------------------------------------------
+
+[SECTION 1: SYSTEM SAFETY & WATCHDOG]
+|
+| M8000 (Always ON)
+|---| |------------------------------------------[MOV K1000 D1000]   (Watchdog Limit)
+|
+| M100 (HMI Heartbeat Pulse)
+|---| |------------------------------------------[RST T0]             (Reset Comms Timeout)
+|
+| T0 (Timeout 2.0s)
+|---| |------------------------------------------(M101)               (Comms Fault Alarm)
+|
+| X004 (E-Stop)   X001 (Door)   X003 (VFD OK)    M101 (Fault)
+|---|/|------------| |------------| |-------------|/|----------(M0)   (System Ready)
+|
+
+[SECTION 2: TEMPERATURE PID & OVERSHOOT CONTROL]
+|
+| M0 (System Ready)
+|---| |---+---[SUB D2 D46 D50]                                        (D50 = Temp Cut-off Point)
+|         |
+|         |   [LD< D100 D50]
+|         |---| |--------------------------------(Y002)               (Steam Valve ON until Cut-off)
+|         |
+|         |   [PID D2 D100 D40 D101]                                  (Advanced PID Calculation)
+|
+
+[SECTION 3: WATER LEVEL CONTROL]
+|
+| M8000 (Always ON)
+|---| |------------------------------------------[OUT C235 D4]        (Set High Speed Target)
+|
+| M2 (Water Step Active)   C235 (Target Reached)
+|---| |-------------------|/|--------------------(Y000)               (Open Cold Water Valve)
+|
+
+[SECTION 4: DRAIN CONTROL]
+|
+| M4 (Extraction Active from HMI)
+|---| |------------------------------------------(Y003)               (Drain Valve Open)
+|
+|
+
+|
+| M3 (Manual Drain from HMI)
+|---| |------------------------------------------(Y003)               (Drain Valve Open)
+|
+|
+
+[SECTION 6: MANUAL CONTROL OVERRIDES]
+|
+| [LD= D10 K1] (Manual Mode)   M20 (HMI Button)
+|---| |------------------| |---------------------(Y000)               (Manual Water)
+|
+| [LD= D10 K1] (Manual Mode)   M21 (HMI Button)
+|---| |------------------| |---------------------(Y002)               (Manual Steam)
+|
+
+[SECTION 7: DATA LOGGING & HMI UPDATE]
+|
+| M8000 (Always ON)
+|---| |------------------------------------------[MOV C235 D104]      (Update water total)
+|---| |------------------------------------------[MOV D100 D105]      (Update current temp)
+|
+============================================================
+[END OF FILE]
